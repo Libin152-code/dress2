@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura Couture | Premium Dress Boutique</title>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header id="main-header">
+      <div class="logo" id="header-logo">
+        Aura<span>Couture</span>
+      </div>
+      
+      <nav>
+        <ul>
+          <li><a href="#" class="nav-link-item active">Shop</a></li>
+          <li><a href="#shop" class="nav-link-item">New Arrivals</a></li>
+          <li><a href="#shop" class="nav-link-item">Trending</a></li>
+          <li><a href="#footer" class="nav-link-item">About</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="nav-icon" id="auth-trigger" aria-label="Open Account Portal">
+          <i data-lucide="user"></i>
+          <span id="auth-user-badge" class="auth-badge" style="display:none;"></span>
+        </button>
+        <button class="nav-icon" id="wishlist-trigger" aria-label="Open Wishlist">
+          <i data-lucide="heart"></i>
+          <span class="badge" id="wishlist-count">0</span>
+        </button>
+        <button class="nav-icon" id="cart-trigger" aria-label="Open Cart">
+          <i data-lucide="shopping-bag"></i>
+          <span class="badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Editorial Section -->
+    <section class="hero">
+      <div class="hero-image-container">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80" alt="Aura Couture Editorial Model" />
+      </div>
+      <div class="hero-content">
+        <p class="hero-subtitle">High-Fashion Summer Editorial</p>
+        <h1 class="hero-title">Timeless Elegance,<br>Tailored For You</h1>
+        <a href="#shop" class="hero-cta">Discover the Collection</a>
+      </div>
+    </section>
+
+    <!-- Quick Category Highlights -->
+    <section class="categories-banner">
+      <div class="category-card" data-category="evening">
+        <div class="category-card-icon"><i data-lucide="sparkles"></i></div>
+        <div class="category-card-title">Evening Gowns</div>
+        <div class="category-card-count">Elegant Luxury</div>
+      </div>
+      <div class="category-card" data-category="cocktail">
+        <div class="category-card-icon"><i data-lucide="glass-water"></i></div>
+        <div class="category-card-title">Cocktail Dresses</div>
+        <div class="category-card-count">Tailored Chic</div>
+      </div>
+      <div class="category-card" data-category="formal">
+        <div class="category-card-icon"><i data-lucide="crown"></i></div>
+        <div class="category-card-title">Formal / Bridal</div>
+        <div class="category-card-count">Exquisite Detail</div>
+      </div>
+      <div class="category-card" data-category="casual">
+        <div class="category-card-icon"><i data-lucide="sun"></i></div>
+        <div class="category-card-title">Casual Midi</div>
+        <div class="category-card-count">Effortless Drapes</div>
+      </div>
+    </section>
+
+    <!-- Main Shop Section -->
+    <section class="shop-section" id="shop">
+      <div class="shop-header">
+        <h2>The Catalog</h2>
+        <p>Curated premium dresses made from the finest silks, velvet, and plissé chiffon.</p>
+      </div>
+
+      <div class="shop-controls">
+        <!-- Filter Tabs -->
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">All Collection</button>
+          <button class="filter-btn" data-filter="evening">Evening</button>
+          <button class="filter-btn" data-filter="cocktail">Cocktail</button>
+          <button class="filter-btn" data-filter="formal">Formal</button>
+          <button class="filter-btn" data-filter="casual">Casual</button>
+        </div>
+
+        <!-- Search and Sort -->
+        <div class="shop-actions">
+          <div class="search-container">
+            <i data-lucide="search"></i>
+            <input type="text" id="search-input" class="search-input" placeholder="Search dresses..." />
+          </div>
+          <select id="sort-select" class="sort-select">
+            <option value="default">Sort by: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="popular">Bestselling</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Catalog Product Grid -->
+      <div class="product-grid" id="product-grid">
+        <!-- Javascript renders products dynamically here -->
+      </div>
+    </section>
+
+    <!-- Drawer Overlay -->
+    <div class="overlay" id="drawer-overlay"></div>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="drawer" id="cart-drawer">
+      <div class="drawer-header">
+        <h3>Shopping Bag (<span id="cart-drawer-count">0</span>)</h3>
+        <button class="drawer-close" id="cart-close" aria-label="Close Cart">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      
+      <div class="drawer-content">
+        <!-- Shipping Progress Bar -->
+        <div class="shipping-meter-container">
+          <div class="shipping-meter-text" id="shipping-meter-message">
+            Add <span>$155.00</span> more for free shipping!
+          </div>
+          <div class="shipping-meter-track">
+            <div class="shipping-meter-fill" id="shipping-meter-fill"></div>
+          </div>
+        </div>
+
+        <div class="drawer-items-list" id="cart-items-container">
+          <!-- Renders cart items dynamically -->
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="drawer-summary-row">
+          <span>Shipping</span>
+          <span id="cart-shipping">Calculated next</span>
+        </div>
+        <div class="drawer-summary-row total">
+          <span>Estimated Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button class="drawer-checkout-btn" id="checkout-trigger">Proceed to Checkout</button>
+      </div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div class="drawer" id="wishlist-drawer">
+      <div class="drawer-header">
+        <h3>Wishlist (<span id="wishlist-drawer-count">0</span>)</h3>
+        <button class="drawer-close" id="wishlist-close" aria-label="Close Wishlist">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      
+      <div class="drawer-content">
+        <div class="drawer-items-list" id="wishlist-items-container">
+          <!-- Renders wishlist items dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Account/Auth Portal Drawer -->
+    <div class="drawer" id="auth-drawer">
+      <div class="drawer-header">
+        <h3>Account Portal</h3>
+        <button class="drawer-close" id="auth-close" aria-label="Close Account Portal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      
+      <div class="drawer-content">
+        <!-- Logged Out View (Tabs & Forms) -->
+        <div id="auth-logged-out-view" class="auth-view active">
+          <div class="auth-tabs">
+            <button class="auth-tab-btn active" id="tab-login-btn">Sign In</button>
+            <button class="auth-tab-btn" id="tab-signup-btn">Create Account</button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form id="login-form" class="auth-form active">
+            <div class="form-group form-group-full">
+              <label for="login-email">Email Address</label>
+              <input type="email" id="login-email" class="form-control" required placeholder="elena@example.com" />
+            </div>
+            <div class="form-group form-group-full">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" class="form-control" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="drawer-checkout-btn" style="margin-top: 25px;" id="login-submit-btn">Sign In</button>
+          </form>
+
+          <!-- Sign Up Form -->
+          <form id="signup-form" class="auth-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="signup-firstname">First Name</label>
+                <input type="text" id="signup-firstname" class="form-control" required placeholder="Elena" />
+              </div>
+              <div class="form-group">
+                <label for="signup-lastname">Last Name</label>
+                <input type="text" id="signup-lastname" class="form-control" required placeholder="Rostova" />
+              </div>
+            </div>
+            <div class="form-group form-group-full">
+              <label for="signup-email">Email Address</label>
+              <input type="email" id="signup-email" class="form-control" required placeholder="elena@example.com" />
+            </div>
+            <div class="form-group form-group-full">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" class="form-control" required placeholder="••••••••" minlength="6" />
+            </div>
+            <button type="submit" class="drawer-checkout-btn" style="margin-top: 25px;" id="signup-submit-btn">Create Account</button>
+          </form>
+        </div>
+
+        <!-- Logged In View -->
+        <div id="auth-logged-in-view" class="auth-view">
+          <div class="user-profile-card">
+            <div class="user-avatar" id="user-avatar-initials">ER</div>
+            <h4 class="user-name" id="user-display-name">Elena Rostova</h4>
+            <p class="user-email" id="user-display-email">elena@example.com</p>
+          </div>
+          
+          <div class="user-actions-list">
+            <div class="user-action-item">
+              <i data-lucide="shopping-bag" style="width: 18px; height: 18px; color: var(--color-accent);"></i>
+              <div>
+                <h5>Aura Member</h5>
+                <p>Enjoy exclusive pricing & free shipping over $300</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="drawer-checkout-btn" id="auth-logout-btn" style="margin-top: 40px; border: 1px solid var(--color-error); color: var(--color-error); background: transparent;">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick View Modal Wrapper -->
+    <div class="modal-wrapper" id="quickview-modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-container">
+        <button class="modal-close" id="quickview-close" aria-label="Close Modal">
+          <i data-lucide="x"></i>
+        </button>
+        
+        <div class="qv-image-section">
+          <img id="qv-img" src="" alt="" />
+        </div>
+        
+        <div class="qv-details-section">
+          <div class="qv-category" id="qv-category">Evening</div>
+          <h2 class="qv-title" id="qv-title">Aurelia Silk Gown</h2>
+          
+          <div class="qv-rating-wrap">
+            <div class="qv-stars" id="qv-stars-container">
+              <!-- Render stars -->
+            </div>
+            <div class="qv-reviews" id="qv-reviews-count">(0 reviews)</div>
+          </div>
+          
+          <div class="qv-price" id="qv-price">$0</div>
+          <p class="qv-description" id="qv-description">Description goes here...</p>
+          
+          <div class="qv-meta-detail">
+            <span>Fabric:</span> <span id="qv-fabric" class="qv-fabric-text">100% Silk</span>
+          </div>
+
+          <div class="qv-options-wrap">
+            <div class="qv-label">Select Size</div>
+            <div class="size-selector-wrap" id="qv-size-options">
+              <!-- Render size buttons -->
+            </div>
+          </div>
+
+          <div class="qv-action-row">
+            <div class="qv-qty">
+              <button class="qty-btn" id="qv-qty-dec"><i data-lucide="minus"></i></button>
+              <div class="qty-val" id="qv-qty-val">1</div>
+              <button class="qty-btn" id="qv-qty-inc"><i data-lucide="plus"></i></button>
+            </div>
+            <button class="qv-add-btn" id="qv-add-to-cart">
+              <i data-lucide="shopping-bag"></i> Add to Bag
+            </button>
+            <button class="qv-wish-btn" id="qv-toggle-wish" aria-label="Add to Wishlist">
+              <i data-lucide="heart"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-step Checkout Modal Wrapper -->
+    <div class="modal-wrapper" id="checkout-modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-container checkout-modal">
+        <button class="modal-close" id="checkout-close" aria-label="Close Checkout">
+          <i data-lucide="x"></i>
+        </button>
+        
+        <div class="checkout-container">
+          <div class="checkout-header">
+            <h3>Checkout</h3>
+          </div>
+          
+          <div class="checkout-steps">
+            <div class="checkout-step-dot active" id="dot-step-1">1</div>
+            <div class="checkout-step-dot" id="dot-step-2">2</div>
+            <div class="checkout-step-dot" id="dot-step-3">3</div>
+          </div>
+          
+          <div class="checkout-step-labels">
+            <span class="checkout-step-label active" id="label-step-1">Shipping</span>
+            <span class="checkout-step-label" id="label-step-2">Payment</span>
+            <span class="checkout-step-label" id="label-step-3">Confirmation</span>
+          </div>
+
+          <!-- STEP 1: SHIPPING DETAILS -->
+          <div class="checkout-form-step active" id="form-step-1">
+            <form id="shipping-form" onsubmit="return false;">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="first-name">First Name</label>
+                  <input type="text" id="first-name" class="form-control" required placeholder="Elena" />
+                </div>
+                <div class="form-group">
+                  <label for="last-name">Last Name</label>
+                  <input type="text" id="last-name" class="form-control" required placeholder="Rostova" />
+                </div>
+                <div class="form-group form-group-full">
+                  <label for="address">Address</label>
+                  <input type="text" id="address" class="form-control" required placeholder="742 Fifth Avenue" />
+                </div>
+                <div class="form-group">
+                  <label for="city">City</label>
+                  <input type="text" id="city" class="form-control" required placeholder="New York" />
+                </div>
+                <div class="form-group">
+                  <label for="zipcode">Zip Code</label>
+                  <input type="text" id="zipcode" class="form-control" required placeholder="10019" />
+                </div>
+              </div>
+              
+              <div class="checkout-summary-mini">
+                <div class="checkout-summary-title">Summary</div>
+                <div class="checkout-summary-item">
+                  <span>Subtotal</span>
+                  <span class="checkout-mini-subtotal">$0.00</span>
+                </div>
+                <div class="checkout-summary-item">
+                  <span>Shipping</span>
+                  <span class="checkout-mini-shipping">FREE</span>
+                </div>
+                <div class="checkout-summary-item total">
+                  <span>Total</span>
+                  <span class="checkout-mini-total">$0.00</span>
+                </div>
+              </div>
+
+              <div class="checkout-action-row">
+                <span></span>
+                <button type="submit" class="checkout-btn-next" id="checkout-next-1">Continue to Payment</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 2: PAYMENT DETAILS -->
+          <div class="checkout-form-step" id="form-step-2">
+            <form id="payment-form" onsubmit="return false;">
+              <div class="form-grid">
+                <div class="form-group form-group-full">
+                  <label for="card-number">Card Number</label>
+                  <input type="text" id="card-number" class="form-control" required placeholder="4111 2222 3333 4444" pattern="\d{16}" title="16-digit credit card number" />
+                </div>
+                <div class="form-group">
+                  <label for="card-expiry">Expiry Date</label>
+                  <input type="text" id="card-expiry" class="form-control" required placeholder="MM/YY" pattern="\d{2}/\d{2}" title="Expiry in MM/YY format" />
+                </div>
+                <div class="form-group">
+                  <label for="card-cvc">CVC</label>
+                  <input type="text" id="card-cvc" class="form-control" required placeholder="123" pattern="\d{3}" title="3-digit CVC" />
+                </div>
+              </div>
+
+              <div class="checkout-summary-mini">
+                <div class="checkout-summary-title">Billing Summary</div>
+                <div class="checkout-summary-item">
+                  <span>Recipient</span>
+                  <span id="summary-recipient">Elena Rostova</span>
+                </div>
+                <div class="checkout-summary-item">
+                  <span>Delivery Address</span>
+                  <span id="summary-address">742 Fifth Avenue, New York</span>
+                </div>
+                <div class="checkout-summary-item total">
+                  <span>Amount to Pay</span>
+                  <span class="checkout-mini-total">$0.00</span>
+                </div>
+              </div>
+
+              <div class="checkout-action-row">
+                <button type="button" class="checkout-btn-back" id="checkout-back-2">Back</button>
+                <button type="submit" class="checkout-btn-next" id="checkout-next-2">Place Order</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 3: CONFIRMATION SUCCESS -->
+          <div class="checkout-form-step" id="form-step-3">
+            <div class="checkout-success-view">
+              <div class="success-icon-wrap">
+                <i data-lucide="check"></i>
+              </div>
+              <h4>Order Confirmed</h4>
+              <p>Thank you for shopping at Aura Couture. We have received your order and will email you the tracking details shortly.</p>
+              <p>Your order number is <span class="order-num" id="checkout-order-number">AC-78923</span></p>
+              <button type="button" class="success-close-btn" id="success-done-btn">Continue Shopping</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Alerts Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <div class="footer-grid">
+        <div class="footer-col brand">
+          <h4>Aura<span>Couture</span></h4>
+          <p>Exquisite high-fashion couture tailored for contemporary luxury and timeless elegance.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Pinterest"><i data-lucide="heart"></i></a>
+            <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Boutique</h4>
+          <ul>
+            <li><a href="#shop">Evening Gowns</a></li>
+            <li><a href="#shop">Cocktail Dresses</a></li>
+            <li><a href="#shop">Summer Collection</a></li>
+            <li><a href="#shop">Formal Wear</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Client Services</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Sizing Guide</a></li>
+            <li><a href="#">Care Instructions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-bottom: 15px;">Subscribe to receive exclusive access to capsule collection drops.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to Aura Couture!'); this.reset();">
+            <input type="email" class="newsletter-input" required placeholder="Enter your email" aria-label="Email address" />
+            <button type="submit" class="newsletter-btn">Join</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Couture. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
